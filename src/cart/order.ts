@@ -1,4 +1,6 @@
 import { business } from '../config/business'
+import { formatTime } from '../i18n/format'
+import { dictionaries, type Lang } from '../i18n/language'
 import { formatUsd, resolvedLines, subtotalCents, type CartState, type LocationId, unitCents } from './model'
 
 export interface CustomerDetails {
@@ -10,18 +12,37 @@ export interface CustomerDetails {
 }
 
 export type DetailField = keyof CustomerDetails
+export type FieldError = 'required' | 'phone' | 'date' | 'pastTime'
 
 export const emptyDetails: CustomerDetails = { name: '', phone: '', date: '', time: '', notes: '' }
 
-/** Returns the error key per field. An empty object means the details can be used. */
-export function validateDetails(d: CustomerDetails, today: string): Partial<Record<DetailField, 'required' | 'phone' | 'date'>> {
-  const errors: Partial<Record<DetailField, 'required' | 'phone' | 'date'>> = {}
+/** Formatting characters allowed in a phone number. Anything else (letters, "+", extra symbols) is invalid. */
+const PHONE_FORMATTING = /[\s\-().]/g
+
+/** Exactly 10 digits once formatting characters are removed. */
+export function normalizePhone(raw: string): string | null {
+  const stripped = raw.replace(PHONE_FORMATTING, '')
+  return /^\d{10}$/.test(stripped) ? stripped : null
+}
+
+/** Local date and time as "YYYY-MM-DD" and "HH:MM", used to reject past pickups. */
+export function localNow(now: Date = new Date()): { date: string; time: string } {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return {
+    date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+    time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+  }
+}
+
+export function validateDetails(d: CustomerDetails, now = localNow()): Partial<Record<DetailField, FieldError>> {
+  const errors: Partial<Record<DetailField, FieldError>> = {}
   if (!d.name.trim()) errors.name = 'required'
   if (!d.phone.trim()) errors.phone = 'required'
-  else if (d.phone.replace(/\D/g, '').length < 10) errors.phone = 'phone'
+  else if (normalizePhone(d.phone) === null) errors.phone = 'phone'
   if (!d.date) errors.date = 'required'
-  else if (d.date < today) errors.date = 'date'
+  else if (d.date < now.date) errors.date = 'date'
   if (!d.time) errors.time = 'required'
+  else if (d.date === now.date && d.time < now.time) errors.time = 'pastTime'
   return errors
 }
 
@@ -29,28 +50,38 @@ export function locationName(id: LocationId): string {
   return business.locations.find((l) => l.id === id)?.name ?? id
 }
 
-/** Spanish message for the store. Shows the estimate and the pickup details. */
-export function buildOrderMessage(state: CartState, d: CustomerDetails): string {
+/** "2027-01-15" in the visitor's language, e.g. "15 de enero de 2027" or "January 15, 2027". */
+export function formatPickupDate(lang: Lang, iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  if (!y || !m || !d) return iso
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-PR' : 'en-US', { dateStyle: 'long' }).format(new Date(y, m - 1, d))
+}
+
+/** Order message in the visitor's language. It is only a draft: the store must confirm the order. */
+export function buildOrderMessage(state: CartState, d: CustomerDetails, lang: Lang): string {
+  const m = dictionaries[lang].cart.msg
   const lines = resolvedLines(state)
-  const rows = lines.map(
-    (l) => `- ${l.qty} × ${l.product.name} (${formatUsd(unitCents(l.product))} c/u) = ${formatUsd(unitCents(l.product) * l.qty)}`,
-  )
+  const [h, min] = d.time.split(':').map(Number)
+  const rows = lines.map((l) => {
+    const unit = formatUsd(unitCents(l.product))
+    return `- ${l.qty} × ${l.product.name} (${unit} ${m.each}) = ${formatUsd(unitCents(l.product) * l.qty)}`
+  })
   const parts = [
-    'Hola Supreme Donuts, quisiera hacer un pedido para recoger.',
+    m.greeting,
     '',
-    `Tienda: ${state.location ? locationName(state.location) : '—'}`,
-    `Nombre: ${d.name.trim()}`,
-    `Teléfono: ${d.phone.trim()}`,
-    `Fecha de recogida: ${d.date}`,
-    `Hora de recogida: ${d.time}`,
+    `${m.store}: ${state.location ? locationName(state.location) : '—'}`,
+    `${m.name}: ${d.name.trim()}`,
+    `${m.phone}: ${d.phone.trim()}`,
+    `${m.pickupDate}: ${formatPickupDate(lang, d.date)}`,
+    `${m.pickupTime}: ${Number.isFinite(h) && Number.isFinite(min) ? formatTime(lang, [h, min]) : d.time}`,
     '',
-    'Productos:',
+    `${m.products}:`,
     ...rows,
     '',
-    `Subtotal estimado: ${formatUsd(subtotalCents(state))}`,
+    `${m.subtotal}: ${formatUsd(subtotalCents(state))}`,
   ]
-  if (d.notes.trim()) parts.push('', `Instrucciones: ${d.notes.trim()}`)
-  parts.push('', 'Entiendo que el pedido queda confirmado solo cuando la tienda lo confirme.')
+  if (d.notes.trim()) parts.push('', `${m.instructions}: ${d.notes.trim()}`)
+  parts.push('', m.disclaimer)
   return parts.join('\n')
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useReducer, type ReactNode } from 'react'
 import { CartContext, type CartValue } from './context'
-import { emptyCart, loadCart, saveCart, setLineQty, getQty, type CartState, type LocationId } from './model'
+import { emptyCart, findProduct, getQty, isOrderable, loadCart, saveCart, setLineQty, type CartState, type LocationId } from './model'
 
 type Action =
   | { type: 'qty'; productId: string; qty: number }
@@ -9,8 +9,12 @@ type Action =
 
 function reducer(state: CartState, action: Action): CartState {
   switch (action.type) {
-    case 'qty':
+    case 'qty': {
+      // Only products with a confirmed numeric price can enter the cart.
+      const product = findProduct(action.productId)
+      if (action.qty > 0 && (!product || !isOrderable(product))) return state
       return setLineQty(state, action.productId, action.qty)
+    }
     case 'location':
       return { ...state, location: action.location }
     case 'clear':

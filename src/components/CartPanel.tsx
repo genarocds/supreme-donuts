@@ -4,14 +4,12 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { business } from '../config/business'
 import { useCart } from '../cart/useCart'
 import { formatUsd, itemCount, resolvedLines, subtotalCents, MAX_QTY, unitCents, type LocationId } from '../cart/model'
-import { buildOrderMessage, emptyDetails, validateDetails, whatsappUrl, type CustomerDetails, type DetailField } from '../cart/order'
+import { buildOrderMessage, emptyDetails, localNow, validateDetails, whatsappUrl, type CustomerDetails, type DetailField } from '../cart/order'
 import { useLanguage } from '../i18n/useLanguage'
 import LanguageSwitch from './LanguageSwitch'
 
-const todayIso = () => new Date().toLocaleDateString('en-CA')
-
 export default function CartPanel() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const { state, setQty, setLocation, clear } = useCart()
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
@@ -20,21 +18,49 @@ export default function CartPanel() {
   const [reviewing, setReviewing] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'ok' | 'fail'>('idle')
   const dialogTitleRef = useRef<HTMLHeadingElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const openerRef = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
   const idBase = useId()
 
   const lines = resolvedLines(state)
   const count = itemCount(state)
   const subtotal = subtotalCents(state)
-  const errors = validateDetails(details, todayIso())
+  const now = localNow()
+  const errors = validateDetails(details, now)
   const hasErrors = Object.keys(errors).length > 0
-  const message = buildOrderMessage(state, details)
+  const message = buildOrderMessage(state, details, lang)
 
+  // Focus management: move into the dialog on open, keep Tab inside it, Escape closes,
+  // and return focus to the button that opened it.
   useEffect(() => {
-    if (!open) return
-    dialogTitleRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    if (open) {
+      wasOpen.current = true
+      dialogTitleRef.current?.focus()
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setOpen(false)
+        if (e.key !== 'Tab' || !dialogRef.current) return
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>('button, input, textarea, select, a[href], [tabindex]:not([tabindex="-1"])'),
+        ).filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-disabled') !== 'true' && el.offsetParent !== null)
+        if (focusable.length === 0) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+      window.addEventListener('keydown', onKey)
+      return () => window.removeEventListener('keydown', onKey)
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false
+      openerRef.current?.focus()
+    }
   }, [open])
 
   const setField = (field: DetailField, value: string) => {
@@ -70,10 +96,11 @@ export default function CartPanel() {
   return (
     <>
       <button
+        ref={openerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${t.cart.openAria}, ${count}`}
-        className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-chocolate px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-black/30 transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
+        className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-chocolate px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-black/30 transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <ShoppingBag size={18} aria-hidden />
         {t.cart.open}
@@ -93,6 +120,7 @@ export default function CartPanel() {
             onClick={() => setOpen(false)}
           >
             <motion.div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby={`${idBase}-title`}
@@ -218,7 +246,7 @@ export default function CartPanel() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label htmlFor={`${idBase}-date`} className="text-sm font-medium">{t.cart.date}</label>
-                      <input id={`${idBase}-date`} type="date" min={todayIso()} className={inputClass} value={details.date} onChange={(e) => setField('date', e.target.value)} aria-invalid={!!fieldError('date')} aria-describedby={`${idBase}-date-err`} />
+                      <input id={`${idBase}-date`} type="date" min={now.date} className={inputClass} value={details.date} onChange={(e) => setField('date', e.target.value)} aria-invalid={!!fieldError('date')} aria-describedby={`${idBase}-date-err`} />
                       {fieldError('date') && <p id={`${idBase}-date-err`} className="mt-1 text-xs text-supreme">{fieldError('date')}</p>}
                     </div>
                     <div>

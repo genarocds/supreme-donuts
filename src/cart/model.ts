@@ -72,10 +72,10 @@ export function loadCart(): CartState {
     if (!raw) return emptyCart
     const parsed = JSON.parse(raw) as Partial<CartState>
     const lines = Array.isArray(parsed.lines)
-      ? parsed.lines.filter(
-          (l): l is CartLine =>
-            typeof l?.productId === 'string' && Number.isInteger(l?.qty) && l.qty > 0 && l.qty <= MAX_QTY,
-        )
+      ? parsed.lines.filter((l): l is CartLine => {
+          const product = typeof l?.productId === 'string' ? findProduct(l.productId) : undefined
+          return !!product && isOrderable(product) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= MAX_QTY
+        })
       : []
     const location = business.locations.some((l) => l.id === parsed.location) ? (parsed.location as LocationId) : null
     return { lines, location }
