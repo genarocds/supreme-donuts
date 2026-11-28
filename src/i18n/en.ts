@@ -80,6 +80,15 @@ export const en: Dict = {
       softServe: 'Soft-serve cup with the Supreme Donuts brand',
     },
   },
+  video: {
+    eyebrow: 'Video',
+    title: 'Take a look inside our shop',
+    body: 'A short look at the variety of donuts we make every day.',
+    label: 'Video of the Supreme Donuts shop and its donuts',
+    play: 'Play video',
+    pause: 'Pause video',
+    unsupported: 'Your browser cannot play this video.',
+  },
   locations: {
     eyebrow: 'Locations',
     title: 'Visit us in Moca and Quebradillas',

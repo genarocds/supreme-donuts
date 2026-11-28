@@ -78,6 +78,15 @@ export const es = {
       softServe: 'Vaso de helado suave con la marca Supreme Donuts',
     },
   },
+  video: {
+    eyebrow: 'Video',
+    title: 'Mira por dentro nuestra tienda',
+    body: 'Un vistazo a la variedad de donas que preparamos cada día.',
+    label: 'Video de la tienda Supreme Donuts y sus donas',
+    play: 'Reproducir video',
+    pause: 'Pausar video',
+    unsupported: 'Tu navegador no puede reproducir este video.',
+  },
   locations: {
     eyebrow: 'Ubicaciones',
     title: 'Visítanos en Moca y Quebradillas',
