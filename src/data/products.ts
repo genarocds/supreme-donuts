@@ -1,6 +1,7 @@
 /**
- * DEMONSTRATION CONTENT. Names come from the owner's display case, menu board and coffee photo.
- * Descriptions, prices and availability are placeholders until the owner confirms them.
+ * Product names and prices come from the owner's donut menu board (photo taken about two weeks before 2026-11-28,
+ * prices confirmed by the owner). Descriptions and availability are placeholders until the owner confirms them.
+ * Display-case flavors without a board price keep `price: null` and show "Precio pendiente".
  * `price: null` means "precio pendiente" and is never displayed as a real price.
  */
 export type Category =
@@ -19,7 +20,10 @@ export interface Product {
   name: string
   category: Category
   description: string
+  /** Numeric price when the owner's board gives one. */
   price: number | null
+  /** Exact price text from the owner's board, shown as written when the amount is not a simple unit price. */
+  priceText?: string
   available: boolean
   featured: boolean
   image?: string
@@ -48,43 +52,53 @@ const item = (
 ): Product => ({ id, name, category, description: PENDING, price: null, available: true, featured: false, ...extra })
 
 export const products: Product[] = [
+  // Donas (menu board)
+  item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true }),
+  item('queso-glaseadas', 'Queso glaseadas', 'classic', { price: 3.15 }),
+  item('media-docena', 'Media docena', 'classic', { price: 8.75 }),
+  item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true }),
+  item('docena-surtida', 'Docena surtida', 'classic', { priceText: 'Precio por confirmar' }),
+  item('docena-canela', 'Docena canela', 'cinnamon', { price: 16.99 }),
+  item('docena-trensitas', 'Docena trensitas', 'specialty', { price: 16.99 }),
+  item('docena-apple-fritter', 'Docena apple fritter', 'specialty', { price: 16.99 }),
+  // Bolidonas y pastelitos (menu board; prices shown exactly as written on the board)
+  item('bolidonas', 'Bolidonas', 'bolidonas', { priceText: '12 × $2.89' }),
+  item('mini-quesitos', 'Mini quesitos', 'bolidonas', { priceText: '6 × $2.89' }),
+  item('mini-pastelillos', 'Mini pastelillos de guayaba', 'bolidonas', { priceText: '6 × $2.89' }),
+  item('cini-minis', 'Cini-minis', 'bolidonas', { priceText: '6 × $2.89' }),
+  item('brownies', 'Brownies', 'desserts', { price: 3.25 }),
+  item('muffins', 'Muffins', 'desserts', { price: 2.5 }),
+  // Bebidas frías (menu board)
+  item('icee-8oz', 'Icee 8 oz', 'cold', { price: 2.25 }),
+  item('icee-12oz', 'Icee 12 oz', 'cold', { price: 3.0 }),
+  item('agua', 'Agua', 'cold', { price: 1.0 }),
+  item('refresco-lata', 'Refresco en lata', 'cold', { price: 2.25 }),
+  item('powerade', 'Powerade', 'cold', { price: 2.75 }),
+  item('arizona', 'Arizona', 'cold', { price: 2.15 }),
+  item('malta-grande', 'Malta grande', 'cold', { price: 2.5 }),
+  item('malta-lata', 'Malta de lata', 'cold', { price: 1.0 }),
+  item('minute-maid', 'Minute Maid', 'cold', { price: 2.6 }),
+  // Sabores de la vitrina: sin precio en el tablero, se muestran como pendientes
   item('cinnamon-roll', 'Rollo de canela', 'cinnamon', {
-    featured: true,
     image: '/images/hero-cinnamon-rolls.jpg',
     imageAlt: 'Rollos de canela glaseados',
   }),
-  item('old-fashion', 'Old Fashion', 'classic', { featured: true }),
-  item('cinnamon-sugar', 'Cinnamon Sugar', 'classic'),
-  item('azucar', 'Azúcar', 'classic'),
+  item('nutella', 'Nutella', 'chocolate', { featured: true }),
+  item('boston-cream', 'Boston Cream', 'filled', { featured: true }),
+  item('old-fashion', 'Old Fashion', 'classic'),
+  item('sprinkles', 'Sprinkles', 'specialty'),
+  item('choco-sprinkles', 'Choco Sprinkles', 'chocolate'),
+  item('chips', 'Chips de chocolate', 'chocolate'),
+  item('boston-cheese', 'Boston Cheese', 'filled'),
+  item('guayaba', 'Guayaba', 'filled'),
+  item('queso-guayaba', 'Queso Guayaba', 'filled'),
   item('limon', 'Limón', 'specialty'),
   item('strawberry', 'Strawberry', 'specialty'),
   item('fresa', 'Fresa', 'specialty'),
   item('pina', 'Piña', 'specialty'),
-  item('sprinkles', 'Sprinkles', 'specialty'),
   item('trenzita', 'Trenzita', 'specialty'),
   item('almendra', 'Almendra', 'specialty'),
   item('mani', 'Maní', 'specialty'),
-  item('nutella', 'Nutella', 'chocolate', { featured: true }),
-  item('choco-sprinkles', 'Choco Sprinkles', 'chocolate'),
-  item('chips', 'Chips de chocolate', 'chocolate'),
-  item('boston-cream', 'Boston Cream', 'filled', { featured: true }),
-  item('boston-cheese', 'Boston Cheese', 'filled'),
-  item('guayaba', 'Guayaba', 'filled'),
-  item('queso-guayaba', 'Queso Guayaba', 'filled'),
-  item('bolidonas-surtidas', 'Bolidonas surtidas', 'bolidonas'),
-  item('mini-pastelillos', 'Mini pastelillos de guayaba', 'bolidonas'),
-  item('mini-quesitos', 'Mini quesitos', 'bolidonas'),
-  item('cini-minis', 'Cini-minis', 'bolidonas'),
-  item('piezas-surtidas', 'Piezas surtidas', 'bolidonas'),
-  item('cortado', 'Cortado', 'coffee'),
-  item('americano', 'Americano', 'coffee'),
-  item('latte', 'Latte', 'coffee'),
-  item('capuccino', 'Capuccino', 'coffee'),
-  item('macchiato', 'Macchiato', 'coffee'),
-  item('mocha', 'Mocha', 'coffee'),
-  item('chocolate-caliente', 'Chocolate caliente', 'coffee'),
-  item('iced-coffee', 'Ice coffee', 'cold'),
-  item('iced-latte', 'Iced latte', 'cold'),
-  item('frozen-matcha', 'Frozen matcha', 'cold'),
-  item('frozen-chai', 'Frozen chai', 'cold'),
+  item('cinnamon-sugar', 'Cinnamon Sugar', 'classic'),
+  item('azucar', 'Azúcar', 'classic'),
 ]

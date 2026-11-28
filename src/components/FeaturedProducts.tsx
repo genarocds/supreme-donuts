@@ -56,7 +56,7 @@ export default function FeaturedProducts() {
               <h3 className="mt-1 font-serif text-xl font-semibold">{p.name}</h3>
               <p className="mt-2 flex-1 text-sm text-chocolate/70">{p.description}</p>
               <p className="mt-4 text-sm font-medium text-chocolate/60">
-                {p.price === null ? 'Precio pendiente' : `$${p.price.toFixed(2)}`}
+                {p.priceText ?? (p.price === null ? 'Precio pendiente' : `$${p.price.toFixed(2)}`)}
               </p>
             </div>
           </motion.li>

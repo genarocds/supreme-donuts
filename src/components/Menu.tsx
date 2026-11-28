@@ -28,7 +28,7 @@ export default function Menu() {
           Elige tu antojo
         </h2>
         <p className="mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-medium text-chocolate/70 ring-1 ring-chocolate/10">
-          Contenido de demostración: descripciones, precios y disponibilidad pendientes
+          Precios del tablero del local, confirmados por el dueño. Descripciones pendientes
         </p>
       </div>
 
@@ -77,7 +77,7 @@ export default function Menu() {
                 <h3 className="font-serif text-lg font-semibold leading-snug">{p.name}</h3>
                 <p className="mt-1 text-sm text-chocolate/70">{p.description}</p>
                 <p className="mt-2 text-sm font-medium text-chocolate/60">
-                  {p.price === null ? 'Precio pendiente' : `$${p.price.toFixed(2)}`}
+                  {p.priceText ?? (p.price === null ? 'Precio pendiente' : `$${p.price.toFixed(2)}`)}
                   {!p.available && <span className="ml-2 text-supreme">· No disponible</span>}
                 </p>
               </div>
