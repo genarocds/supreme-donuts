@@ -4,6 +4,7 @@ import FeaturedProducts from './components/FeaturedProducts'
 import About from './components/About'
 import Menu from './components/Menu'
 import Gallery from './components/Gallery'
+import Locations from './components/Locations'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Menu />
         <About />
         <Gallery />
+        <Locations />
       </main>
       <Footer />
     </>

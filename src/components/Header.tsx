@@ -6,6 +6,7 @@ const links = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#menu', label: 'Menú' },
   { href: '#galeria', label: 'Galería' },
+  { href: '#ubicaciones', label: 'Ubicaciones' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#contacto', label: 'Contacto' },
 ]
