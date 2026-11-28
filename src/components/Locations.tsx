@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { MapPin, Navigation, Phone, Clock } from 'lucide-react'
+import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
 import { business } from '../config/business'
-
-const PENDING = 'Pendiente de confirmar'
+import { formatRange } from '../i18n/format'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function Locations() {
+  const { lang, t } = useLanguage()
   const reduce = useReducedMotion()
   return (
     <section id="ubicaciones" aria-labelledby="ubicaciones-titulo" className="mx-auto max-w-6xl px-5 py-24">
@@ -15,9 +16,9 @@ export default function Locations() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="mb-12 max-w-2xl"
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-supreme">Ubicaciones</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-supreme">{t.locations.eyebrow}</p>
         <h2 id="ubicaciones-titulo" className="mt-3 font-serif text-4xl font-bold sm:text-5xl">
-          Visítanos en Moca y Quebradillas
+          {t.locations.title}
         </h2>
       </motion.div>
 
@@ -37,30 +38,36 @@ export default function Locations() {
               <div className="flex gap-3">
                 <MapPin size={20} aria-hidden className="mt-0.5 flex-none text-supreme" />
                 <div>
-                  <dt className="font-semibold">Dirección</dt>
-                  <dd className="mt-1 text-chocolate/75">{loc.address ?? PENDING}</dd>
+                  <dt className="font-semibold">{t.locations.address}</dt>
+                  <dd className="mt-1 text-chocolate/75">{loc.address ?? t.locations.addressSoon}</dd>
                 </div>
               </div>
 
               <div className="flex gap-3">
                 <Clock size={20} aria-hidden className="mt-0.5 flex-none text-supreme" />
                 <div>
-                  <dt className="font-semibold">Horario</dt>
-                  <dd className="mt-1 text-chocolate/75">{loc.hours ?? PENDING}</dd>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <Phone size={20} aria-hidden className="mt-0.5 flex-none text-supreme" />
-                <div>
-                  <dt className="font-semibold">Teléfono</dt>
-                  <dd className="mt-1">
-                    <a href={`tel:+${business.whatsappNumber}`} className="text-chocolate underline-offset-4 hover:underline">
-                      {loc.phone}
-                    </a>
+                  <dt className="font-semibold">{t.locations.hours}</dt>
+                  <dd className="mt-1 text-chocolate/75">
+                    {loc.hours
+                      ? `${t.locations.weekdays} ${formatRange(lang, loc.hours.weekdays)} · ${t.locations.sunday} ${formatRange(lang, loc.hours.sunday)}`
+                      : t.locations.hoursSoon}
                   </dd>
                 </div>
               </div>
+
+              {loc.phone && (
+                <div className="flex gap-3">
+                  <Phone size={20} aria-hidden className="mt-0.5 flex-none text-supreme" />
+                  <div>
+                    <dt className="font-semibold">{t.locations.phone}</dt>
+                    <dd className="mt-1">
+                      <a href={`tel:+1${loc.phone.replace(/\D/g, '')}`} className="text-chocolate underline-offset-4 hover:underline">
+                        {loc.phone}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              )}
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -71,12 +78,11 @@ export default function Locations() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-supreme"
                 >
-                  <Navigation size={18} aria-hidden /> Cómo llegar
+                  <Navigation size={18} aria-hidden /> {t.locations.directions}
+                  <span className="sr-only"> — {loc.name}</span>
                 </a>
               ) : (
-                <span className="inline-flex items-center rounded-full bg-cream px-6 py-3 text-sm text-chocolate/60">
-                  Enlace de mapa pendiente
-                </span>
+                <span className="inline-flex items-center rounded-full bg-cream px-6 py-3 text-sm text-chocolate/60">{t.locations.mapSoon}</span>
               )}
             </div>
           </motion.li>

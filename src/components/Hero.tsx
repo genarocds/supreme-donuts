@@ -1,9 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { useLanguage } from '../i18n/useLanguage'
 import { scrollToSection } from '../lib/scrollTo'
 
-const headlineLine1 = ['Freshly', 'Made.']
-const headlineLine2 = ['Beautifully', 'Delicious.']
 const EASE = [0.22, 1, 0.36, 1] as const
 
 /** Decorative donut rings and sugar sprinkles that drift slowly in the background. */
@@ -36,6 +35,9 @@ function Sprinkle({ size }: { size: number }) {
 }
 
 export default function Hero() {
+  const { t } = useLanguage()
+  const headlineLine1 = t.hero.line1.split(' ')
+  const headlineLine2 = t.hero.line2.split(' ')
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -55,7 +57,7 @@ export default function Hero() {
       <motion.div style={{ y: imageY }} className="absolute inset-0">
         <motion.img
           src="/images/hero-cinnamon-rolls.jpg"
-          alt="Rollos de canela glaseados recién horneados de Supreme Donuts"
+          alt={t.hero.imageAlt}
           className="h-full w-full object-cover will-change-transform"
           fetchPriority="high"
           initial={reduce ? false : { scale: 1.14 }}
@@ -112,7 +114,7 @@ export default function Hero() {
         />
 
         <motion.p {...up(0.5)} className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cream/85 sm:text-sm">
-          Moca · Quebradillas, Puerto Rico
+          {t.hero.eyebrow}
         </motion.p>
 
         <h1 className="max-w-3xl font-serif text-[2.9rem] leading-[1.02] font-bold sm:text-6xl lg:text-7xl">
@@ -145,7 +147,7 @@ export default function Hero() {
         </h1>
 
         <motion.p {...up(1.5)} className="mt-6 max-w-xl text-base leading-relaxed text-cream/90 sm:text-lg">
-          Donas y repostería recién hechas, con sabores para cada antojo.
+          {t.hero.subtitle}
         </motion.p>
 
         <div className="mt-10 flex flex-wrap gap-4">
@@ -155,7 +157,7 @@ export default function Hero() {
             onClick={(e) => scrollToSection(e, '#menu')}
             className="inline-flex items-center rounded-full bg-supreme px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-supreme-dark active:translate-y-0"
           >
-            Explorar menú
+            {t.hero.explore}
           </motion.a>
           <motion.a
             {...up(1.9)}
@@ -163,7 +165,7 @@ export default function Hero() {
             onClick={(e) => scrollToSection(e, '#ubicaciones')}
             className="inline-flex items-center rounded-full border border-white/70 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-[2px] transition-colors duration-300 hover:bg-white hover:text-chocolate"
           >
-            Encuéntranos
+            {t.hero.find}
           </motion.a>
         </div>
       </motion.div>
@@ -172,13 +174,13 @@ export default function Hero() {
       <motion.a
         href="#destacados"
         onClick={(e) => scrollToSection(e, '#destacados')}
-        aria-label="Desplazarse a los productos destacados"
+        aria-label={t.hero.scrollAria}
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2.4 }}
         className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-cream/80 hover:text-white"
       >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Desliza</span>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">{t.hero.scroll}</span>
         <span className="relative block h-12 w-px overflow-hidden bg-white/25">
           {!reduce && (
             <motion.span

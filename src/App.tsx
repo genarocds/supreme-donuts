@@ -6,15 +6,17 @@ import Menu from './components/Menu'
 import Gallery from './components/Gallery'
 import Locations from './components/Locations'
 import Footer from './components/Footer'
+import { useLanguage } from './i18n/useLanguage'
 
 export default function App() {
+  const { t } = useLanguage()
   return (
     <>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-chocolate focus:shadow-lg"
       >
-        Saltar al contenido
+        {t.nav.skip}
       </a>
       <Header />
       <main id="main">
