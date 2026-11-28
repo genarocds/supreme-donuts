@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { scrollToSection } from '../lib/scrollTo'
 
 const links = [
   { href: '#inicio', label: 'Inicio' },
@@ -30,7 +31,7 @@ export default function Header() {
       }`}
     >
       <nav aria-label="Principal" className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-        <a href="#inicio" className="flex items-center gap-3" aria-label="Supreme Donuts, inicio">
+        <a href="#inicio" onClick={(e) => scrollToSection(e, '#inicio')} className="flex items-center gap-3" aria-label="Supreme Donuts, inicio">
           <img src="/images/logo.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-white" />
           <span className="font-serif text-lg font-semibold text-chocolate">Supreme Donuts</span>
         </a>
@@ -38,7 +39,7 @@ export default function Header() {
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="group relative text-sm font-medium text-chocolate">
+              <a href={l.href} onClick={(e) => scrollToSection(e, l.href)} className="group relative text-sm font-medium text-chocolate">
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-supreme transition-transform duration-300 group-hover:scale-x-100" />
               </a>
@@ -73,7 +74,7 @@ export default function Header() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => { scrollToSection(e, l.href); setOpen(false) }}
                     className="block py-3 font-serif text-xl text-chocolate"
                   >
                     {l.label}
