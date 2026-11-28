@@ -1,0 +1,25 @@
+import Header from './components/Header'
+import Hero from './components/Hero'
+import FeaturedProducts from './components/FeaturedProducts'
+import About from './components/About'
+import Footer from './components/Footer'
+
+export default function App() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-chocolate focus:shadow-lg"
+      >
+        Saltar al contenido
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <FeaturedProducts />
+        <About />
+      </main>
+      <Footer />
+    </>
+  )
+}
