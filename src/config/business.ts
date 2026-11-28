@@ -17,6 +17,11 @@ export const business = {
   facebook: 'https://www.facebook.com/share/19x8SWwEe2/',
   /** Reference link supplied by the owner. Not assumed to belong to either location. */
   mapsReferenceUrl: 'https://maps.app.goo.gl/799B1jNGokKNvYT28?g_st=ac',
+  /** Hours from the owner's flyer, which covers both locations. */
+  hoursSummary: {
+    weekdays: 'Lunes a sábado: 8:00 a. m. – 8:00 p. m.',
+    sunday: 'Domingo: 9:00 a. m. – 8:00 p. m.',
+  },
   locations: [
     {
       id: 'moca',
@@ -24,18 +29,18 @@ export const business = {
       address: 'Carr. 111 Km 3.5, Bo. Pueblo, Moca, PR 00676',
       plusCode: '9VWJ+X75, PR-111, Moca, 00676',
       directionsUrl: mapsSearch('Carr. 111 Km 3.5, Bo. Pueblo, Moca, PR 00676'),
-      hours: null as string | null,
+      hours: 'Lunes a sábado 8:00 a. m. – 8:00 p. m. · Domingo 9:00 a. m. – 8:00 p. m.' as string | null,
       phone: '787-877-0477',
     },
     {
-      // Owner-supplied 2026-11-28. CLAUDE.md and the build plan name this location "Camuy";
-      // confirm the correct city name before launch.
-      id: 'quebradillas',
-      name: 'Quebradillas',
-      address: 'Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678',
-      plusCode: 'F37C+GXG, Quebradillas, 00678',
-      directionsUrl: mapsSearch('Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678'),
-      hours: null as string | null,
+      // Owner's flyer gives this address. Owner chose Camuy over Quebradillas on 2026-11-28.
+      // ZIP code not supplied.
+      id: 'camuy',
+      name: 'Camuy',
+      address: 'Carr. #2 Km 98.5, Bo. Yeguada, Camuy, PR',
+      plusCode: null as string | null,
+      directionsUrl: mapsSearch('Carr. #2 Km 98.5, Bo. Yeguada, Camuy, PR'),
+      hours: 'Lunes a sábado 8:00 a. m. – 8:00 p. m. · Domingo 9:00 a. m. – 8:00 p. m.' as string | null,
       phone: '787-877-0477',
     },
   ],
