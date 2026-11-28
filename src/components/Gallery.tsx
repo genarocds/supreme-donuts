@@ -7,6 +7,8 @@ const photos = [
   { src: '/images/gallery/coffee-and-donuts.jpg', alt: 'Café Supreme Donuts junto a donas glaseadas' },
   { src: '/images/gallery/easter-donuts.jpg', alt: 'Donas glaseadas azules con confites de colores' },
   { src: '/images/display-case.jpg', alt: 'Vitrina con variedad de donas de Supreme Donuts' },
+  { src: '/images/gallery/donut-box.jpg', alt: 'Caja de donas surtidas de Supreme Donuts' },
+  { src: '/images/gallery/soft-serve-cup.jpg', alt: 'Vaso de helado suave con la marca Supreme Donuts' },
 ]
 
 export default function Gallery() {
