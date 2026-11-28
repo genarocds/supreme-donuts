@@ -30,7 +30,7 @@ export default function About() {
             Hecho con dedicación en Puerto Rico
           </h2>
           <p className="mt-6 leading-relaxed text-chocolate/80">
-            Supreme Donuts prepara donas y repostería con sabor local, con tiendas en Moca y Camuy.
+            Supreme Donuts prepara donas y repostería con sabor local, con tiendas en Moca y Quebradillas.
           </p>
           <p className="mt-4 text-sm italic text-chocolate/60">
             Texto de ejemplo: la historia de la marca, el año de fundación y los ingredientes deben confirmarse con el dueño.

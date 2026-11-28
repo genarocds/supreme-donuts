@@ -53,10 +53,12 @@ const item = (
 
 export const products: Product[] = [
   // Donas (menu board)
-  item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true }),
+  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
+  item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: 'Donas glaseadas blancas de Supreme Donuts' }),
   item('queso-glaseadas', 'Queso glaseadas', 'classic', { price: 3.15 }),
   item('media-docena', 'Media docena', 'classic', { price: 8.75 }),
-  item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true }),
+  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
+  item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: 'Docena glaseada de Supreme Donuts' }),
   item('docena-surtida', 'Docena surtida', 'classic', { priceText: 'Precio por confirmar' }),
   item('docena-canela', 'Docena canela', 'cinnamon', { price: 16.99 }),
   item('docena-trensitas', 'Docena trensitas', 'specialty', { price: 16.99 }),
@@ -84,7 +86,8 @@ export const products: Product[] = [
     image: '/images/hero-cinnamon-rolls.jpg',
     imageAlt: 'Rollos de canela glaseados',
   }),
-  item('nutella', 'Nutella', 'chocolate', { featured: true }),
+  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
+  item('nutella', 'Nutella', 'chocolate', { featured: true, image: '/images/gallery/coffee-and-donuts.jpg', imageAlt: 'Dona con cobertura de Nutella de Supreme Donuts' }),
   item('boston-cream', 'Boston Cream', 'filled', { featured: true, image: '/images/products/boston-cream.jpg', imageAlt: 'Boston Cream con cobertura de chocolate' }),
   item('old-fashion', 'Old Fashion', 'classic', { image: '/images/products/old-fashion.jpg', imageAlt: 'Donas glaseadas clásicas' }),
   item('sprinkles', 'Sprinkles', 'specialty', { image: '/images/products/sprinkles.jpg', imageAlt: 'Dona con glaseado blanco y confites de colores' }),

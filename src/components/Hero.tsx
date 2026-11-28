@@ -112,7 +112,7 @@ export default function Hero() {
         />
 
         <motion.p {...up(0.5)} className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cream/85 sm:text-sm">
-          Moca · Camuy, Puerto Rico
+          Moca · Quebradillas, Puerto Rico
         </motion.p>
 
         <h1 className="max-w-3xl font-serif text-[2.9rem] leading-[1.02] font-bold sm:text-6xl lg:text-7xl">

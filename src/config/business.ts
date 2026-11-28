@@ -33,15 +33,15 @@ export const business = {
       phone: '787-877-0477',
     },
     {
-      // Owner's flyer gives this address. Owner chose Camuy over Quebradillas on 2026-11-28.
-      // ZIP code not supplied.
-      id: 'camuy',
-      name: 'Camuy',
-      address: 'Carr. #2 Km 98.5, Bo. Yeguada, Camuy, PR',
-      plusCode: null as string | null,
-      directionsUrl: mapsSearch('Carr. #2 Km 98.5, Bo. Yeguada, Camuy, PR'),
+      // Owner-confirmed address (new location). Camuy closed its doors after 23 years; the
+      // owner announced the move to Quebradillas. Quebradillas phone supplied by the owner.
+      id: 'quebradillas',
+      name: 'Quebradillas',
+      address: 'Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678',
+      plusCode: 'F37C+GXG, Quebradillas, 00678' as string | null,
+      directionsUrl: mapsSearch('Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678'),
       hours: 'Lunes a sábado 8:00 a. m. – 8:00 p. m. · Domingo 9:00 a. m. – 8:00 p. m.' as string | null,
-      phone: '787-877-0477',
+      phone: '787-895-5500' as string | null,
     },
   ],
 } as const

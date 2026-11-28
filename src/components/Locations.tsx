@@ -17,7 +17,7 @@ export default function Locations() {
       >
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-supreme">Ubicaciones</p>
         <h2 id="ubicaciones-titulo" className="mt-3 font-serif text-4xl font-bold sm:text-5xl">
-          Visítanos en Moca y Camuy
+          Visítanos en Moca y Quebradillas
         </h2>
       </motion.div>
 
