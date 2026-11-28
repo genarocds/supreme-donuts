@@ -6,6 +6,7 @@ import Menu from './components/Menu'
 import Gallery from './components/Gallery'
 import Locations from './components/Locations'
 import Footer from './components/Footer'
+import CartPanel from './components/CartPanel'
 import { useLanguage } from './i18n/useLanguage'
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Locations />
       </main>
       <Footer />
+      <CartPanel />
     </>
   )
 }

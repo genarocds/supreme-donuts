@@ -1,5 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useMemo, useState } from 'react'
+import { useCart } from '../cart/useCart'
+import { getQty, isOrderable, MAX_QTY } from '../cart/model'
+import { Minus, Plus } from 'lucide-react'
 import { type Category, priceLabel, productAlt, products } from '../data/products'
 import { useLanguage } from '../i18n/useLanguage'
 
@@ -10,6 +13,7 @@ const categoryOrder: Category[] = ['classic', 'specialty', 'chocolate', 'filled'
 
 export default function Menu() {
   const { lang, t } = useLanguage()
+  const { state, setQty } = useCart()
   const reduce = useReducedMotion()
   const [filter, setFilter] = useState<Filter>(ALL)
 
@@ -75,6 +79,41 @@ export default function Menu() {
                   {priceLabel(p, t)}
                   {!p.available && <span className="ml-2 text-supreme">· {t.menu.unavailable}</span>}
                 </p>
+                {isOrderable(p) && (
+                  <div className="mt-3 flex items-center gap-2">
+                    {getQty(state, p.id) === 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => setQty(p.id, 1)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-chocolate px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-supreme"
+                      >
+                        <Plus size={14} aria-hidden /> {t.cart.add}
+                        <span className="sr-only"> {p.name}</span>
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          aria-label={`${t.cart.decrease} ${p.name}`}
+                          onClick={() => setQty(p.id, getQty(state, p.id) - 1)}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full ring-1 ring-chocolate/20 hover:ring-supreme"
+                        >
+                          <Minus size={14} aria-hidden />
+                        </button>
+                        <span className="w-6 text-center text-sm font-semibold" aria-live="polite">{getQty(state, p.id)}</span>
+                        <button
+                          type="button"
+                          aria-label={`${t.cart.increase} ${p.name}`}
+                          disabled={getQty(state, p.id) >= MAX_QTY}
+                          onClick={() => setQty(p.id, getQty(state, p.id) + 1)}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full ring-1 ring-chocolate/20 hover:ring-supreme disabled:opacity-40"
+                        >
+                          <Plus size={14} aria-hidden />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.li>
           ))}
