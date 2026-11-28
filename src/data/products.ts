@@ -1,6 +1,6 @@
 /**
- * DEMONSTRATION CONTENT. Names are taken from the owner's display-case photo,
- * but descriptions, prices and availability are placeholders until the owner confirms them.
+ * DEMONSTRATION CONTENT. Names come from the owner's display case, menu board and coffee photo.
+ * Descriptions, prices and availability are placeholders until the owner confirms them.
  * `price: null` means "precio pendiente" and is never displayed as a real price.
  */
 export type Category =
@@ -23,6 +23,7 @@ export interface Product {
   available: boolean
   featured: boolean
   image?: string
+  imageAlt?: string
 }
 
 export const categoryLabels: Record<Category, string> = {
@@ -32,18 +33,58 @@ export const categoryLabels: Record<Category, string> = {
   filled: 'Rellenas',
   cinnamon: 'Rollos de canela',
   bolidonas: 'Bolidonas y pastelitos',
-  coffee: 'Café',
+  coffee: 'Café caliente',
   cold: 'Bebidas frías',
   desserts: 'Postres',
 }
 
+const PENDING = 'Descripción pendiente de confirmar.'
+
+const item = (
+  id: string,
+  name: string,
+  category: Category,
+  extra: Partial<Product> = {},
+): Product => ({ id, name, category, description: PENDING, price: null, available: true, featured: false, ...extra })
+
 export const products: Product[] = [
-  { id: 'cinnamon-roll', name: 'Rollo de canela', category: 'cinnamon', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: true, image: '/images/hero-cinnamon-rolls.jpg' },
-  { id: 'boston-cream', name: 'Boston Cream', category: 'filled', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: true },
-  { id: 'nutella', name: 'Nutella', category: 'chocolate', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: true },
-  { id: 'old-fashion', name: 'Old Fashion', category: 'classic', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: true },
-  { id: 'guayaba', name: 'Guayaba', category: 'filled', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: false },
-  { id: 'cinnamon-sugar', name: 'Cinnamon Sugar', category: 'classic', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: false },
-  { id: 'sprinkles', name: 'Sprinkles', category: 'specialty', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: false },
-  { id: 'bolidonas-surtidas', name: 'Bolidonas surtidas', category: 'bolidonas', description: 'Descripción pendiente de confirmar.', price: null, available: true, featured: false },
+  item('cinnamon-roll', 'Rollo de canela', 'cinnamon', {
+    featured: true,
+    image: '/images/hero-cinnamon-rolls.jpg',
+    imageAlt: 'Rollos de canela glaseados',
+  }),
+  item('old-fashion', 'Old Fashion', 'classic', { featured: true }),
+  item('cinnamon-sugar', 'Cinnamon Sugar', 'classic'),
+  item('azucar', 'Azúcar', 'classic'),
+  item('limon', 'Limón', 'specialty'),
+  item('strawberry', 'Strawberry', 'specialty'),
+  item('fresa', 'Fresa', 'specialty'),
+  item('pina', 'Piña', 'specialty'),
+  item('sprinkles', 'Sprinkles', 'specialty'),
+  item('trenzita', 'Trenzita', 'specialty'),
+  item('almendra', 'Almendra', 'specialty'),
+  item('mani', 'Maní', 'specialty'),
+  item('nutella', 'Nutella', 'chocolate', { featured: true }),
+  item('choco-sprinkles', 'Choco Sprinkles', 'chocolate'),
+  item('chips', 'Chips de chocolate', 'chocolate'),
+  item('boston-cream', 'Boston Cream', 'filled', { featured: true }),
+  item('boston-cheese', 'Boston Cheese', 'filled'),
+  item('guayaba', 'Guayaba', 'filled'),
+  item('queso-guayaba', 'Queso Guayaba', 'filled'),
+  item('bolidonas-surtidas', 'Bolidonas surtidas', 'bolidonas'),
+  item('mini-pastelillos', 'Mini pastelillos de guayaba', 'bolidonas'),
+  item('mini-quesitos', 'Mini quesitos', 'bolidonas'),
+  item('cini-minis', 'Cini-minis', 'bolidonas'),
+  item('piezas-surtidas', 'Piezas surtidas', 'bolidonas'),
+  item('cortado', 'Cortado', 'coffee'),
+  item('americano', 'Americano', 'coffee'),
+  item('latte', 'Latte', 'coffee'),
+  item('capuccino', 'Capuccino', 'coffee'),
+  item('macchiato', 'Macchiato', 'coffee'),
+  item('mocha', 'Mocha', 'coffee'),
+  item('chocolate-caliente', 'Chocolate caliente', 'coffee'),
+  item('iced-coffee', 'Ice coffee', 'cold'),
+  item('iced-latte', 'Iced latte', 'cold'),
+  item('frozen-matcha', 'Frozen matcha', 'cold'),
+  item('frozen-chai', 'Frozen chai', 'cold'),
 ]

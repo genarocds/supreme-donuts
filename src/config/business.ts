@@ -1,8 +1,12 @@
 /**
  * Central business configuration.
- * Only confirmed information belongs here. Fields set to `null` are placeholders
- * the owner must supply; the UI shows them as "pendiente" instead of inventing values.
+ * Only confirmed information belongs here. `null` marks a value the owner still has to supply;
+ * the UI shows it as "pendiente" instead of inventing it.
  */
+
+const mapsSearch = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+
 export const business = {
   name: 'Supreme Donuts',
   phone: '787-877-0477',
@@ -17,17 +21,21 @@ export const business = {
     {
       id: 'moca',
       name: 'Moca',
-      address: null as string | null,
+      address: 'Carr. 111 Km 3.5, Bo. Pueblo, Moca, PR 00676',
+      plusCode: '9VWJ+X75, PR-111, Moca, 00676',
+      directionsUrl: mapsSearch('Carr. 111 Km 3.5, Bo. Pueblo, Moca, PR 00676'),
       hours: null as string | null,
-      directionsUrl: null as string | null,
       phone: '787-877-0477',
     },
     {
-      id: 'camuy',
-      name: 'Camuy',
-      address: null as string | null,
+      // Owner-supplied 2026-11-28. CLAUDE.md and the build plan name this location "Camuy";
+      // confirm the correct city name before launch.
+      id: 'quebradillas',
+      name: 'Quebradillas',
+      address: 'Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678',
+      plusCode: 'F37C+GXG, Quebradillas, 00678',
+      directionsUrl: mapsSearch('Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678'),
       hours: null as string | null,
-      directionsUrl: null as string | null,
       phone: '787-877-0477',
     },
   ],

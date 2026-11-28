@@ -2,6 +2,8 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import FeaturedProducts from './components/FeaturedProducts'
 import About from './components/About'
+import Menu from './components/Menu'
+import Gallery from './components/Gallery'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -17,7 +19,9 @@ export default function App() {
       <main id="main">
         <Hero />
         <FeaturedProducts />
+        <Menu />
         <About />
+        <Gallery />
       </main>
       <Footer />
     </>

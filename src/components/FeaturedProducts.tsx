@@ -6,7 +6,7 @@ export default function FeaturedProducts() {
   const featured = products.filter((p) => p.featured)
 
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="mx-auto max-w-6xl px-5 py-24">
+    <section id="destacados" aria-labelledby="destacados-titulo" className="mx-auto max-w-6xl px-5 py-24">
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -15,7 +15,7 @@ export default function FeaturedProducts() {
         className="mb-12 max-w-2xl"
       >
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-supreme">Favoritos</p>
-        <h2 id="menu-titulo" className="mt-3 font-serif text-4xl font-bold sm:text-5xl">
+        <h2 id="destacados-titulo" className="mt-3 font-serif text-4xl font-bold sm:text-5xl">
           Productos destacados
         </h2>
         <p className="mt-4 text-chocolate/75">
