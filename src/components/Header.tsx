@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { scrollToSection } from '../lib/scrollTo'
+import { scrollToHref, scrollToSection } from '../lib/scrollTo'
 
 const links = [
   { href: '#inicio', label: 'Inicio' },
@@ -16,6 +16,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
+  // Over the photographic hero (top of page, menu closed) the header uses light text on a dark fade.
+  const overHero = !scrolled && !open
+  const ink = overHero ? 'text-white' : 'text-chocolate'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -27,19 +30,19 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-cream/95 shadow-sm backdrop-blur' : 'bg-transparent'
+        scrolled || open ? 'bg-cream/95 shadow-sm backdrop-blur' : 'bg-gradient-to-b from-chocolate/70 to-transparent'
       }`}
     >
       <nav aria-label="Principal" className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
         <a href="#inicio" onClick={(e) => scrollToSection(e, '#inicio')} className="flex items-center gap-3" aria-label="Supreme Donuts, inicio">
           <img src="/images/logo.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-white" />
-          <span className="font-serif text-lg font-semibold text-chocolate">Supreme Donuts</span>
+          <span className={`font-serif text-lg font-semibold transition-colors duration-300 ${ink}`}>Supreme Donuts</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={(e) => scrollToSection(e, l.href)} className="group relative text-sm font-medium text-chocolate">
+              <a href={l.href} onClick={(e) => scrollToSection(e, l.href)} className={`group relative text-sm font-medium transition-colors duration-300 ${ink}`}>
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-supreme transition-transform duration-300 group-hover:scale-x-100" />
               </a>
@@ -53,7 +56,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-chocolate transition-colors hover:bg-white/60 md:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/20 md:hidden ${ink}`}
         >
           {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
         </button>
@@ -74,7 +77,13 @@ export default function Header() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={(e) => { scrollToSection(e, l.href); setOpen(false) }}
+                    onClick={(e) => {
+                      // Close first, then scroll once the collapse animation has finished;
+                      // scrolling while the menu is collapsing was cancelled on mobile.
+                      e.preventDefault()
+                      setOpen(false)
+                      window.setTimeout(() => scrollToHref(l.href), reduce ? 0 : 280)
+                    }}
                     className="block py-3 font-serif text-xl text-chocolate"
                   >
                     {l.label}
