@@ -45,7 +45,8 @@ export const business = {
       directionsUrl: 'https://maps.app.goo.gl/VXWk4LptTGzYj2xv8',
       hours: flyerHours as typeof flyerHours | null,
       phone: '787-895-5500' as string | null,
-      photo: null as string | null,
+      /** Storefront photo supplied by the owner. */
+      photo: '/images/locations-quebradillas-storefront.jpg' as string | null,
     },
   ],
 } as const
