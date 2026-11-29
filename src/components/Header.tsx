@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n/useLanguage'
 import { scrollToHref, scrollToSection } from '../lib/scrollTo'
 import LanguageSwitch from './LanguageSwitch'
 
-const hrefs = ['#inicio', '#menu', '#galeria', '#ubicaciones', '#nosotros', '#contacto'] as const
+const hrefs = ['#inicio', '#menu', '#galeria', '#ubicaciones', '#donut-bar', '#nosotros', '#contacto'] as const
 
 export default function Header() {
   const { t } = useLanguage()
@@ -18,8 +18,9 @@ export default function Header() {
     { href: hrefs[1], label: t.nav.menu },
     { href: hrefs[2], label: t.nav.gallery },
     { href: hrefs[3], label: t.nav.locations },
-    { href: hrefs[4], label: t.nav.about },
-    { href: hrefs[5], label: t.nav.contact },
+    { href: hrefs[4], label: t.nav.donutBar },
+    { href: hrefs[5], label: t.nav.about },
+    { href: hrefs[6], label: t.nav.contact },
   ]
 
   useEffect(() => {

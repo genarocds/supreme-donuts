@@ -12,6 +12,7 @@ export const en: Dict = {
     home: 'Home',
     menu: 'Menu',
     gallery: 'Gallery',
+    donutBar: 'Donut bar',
     locations: 'Locations',
     about: 'About',
     contact: 'Contact',

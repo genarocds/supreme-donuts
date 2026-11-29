@@ -10,6 +10,7 @@ export const es = {
     home: 'Inicio',
     menu: 'Menú',
     gallery: 'Galería',
+    donutBar: 'Donut bar',
     locations: 'Ubicaciones',
     about: 'Nosotros',
     contact: 'Contacto',
