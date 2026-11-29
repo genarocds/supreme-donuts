@@ -46,12 +46,10 @@ const item = (
 
 export const products: Product[] = [
   // Donas (menu board)
-  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
-  item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: { es: 'Donas glaseadas blancas de Supreme Donuts', en: 'White glazed donuts from Supreme Donuts' } }),
+  item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true, image: '/images/products/assorted-box.jpg', imageAlt: { es: 'Caja de donas surtidas de Supreme Donuts', en: 'Box of assorted Supreme Donuts' } }),
   item('queso-glaseadas', 'Queso glaseadas', 'classic', { price: 3.15, image: '/images/products/queso-glaseadas.jpg', imageAlt: { es: 'Dona de queso glaseada de Supreme Donuts', en: 'Glazed cheese donut from Supreme Donuts' } }),
   item('media-docena', 'Media docena', 'classic', { price: 8.75 }),
-  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
-  item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: { es: 'Docena glaseada de Supreme Donuts', en: 'Glazed dozen from Supreme Donuts' } }),
+  item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true, image: '/images/products/assorted-box.jpg', imageAlt: { es: 'Caja de donas surtidas de Supreme Donuts', en: 'Box of assorted Supreme Donuts' } }),
   item('docena-surtida', 'Docena surtida', 'classic', { price: 14.50 }),
   item('docena-canela', 'Docena canela', 'cinnamon', { price: 16.99 }),
   item('docena-trensitas', 'Docena trensitas', 'specialty', { price: 16.99 }),
@@ -79,8 +77,7 @@ export const products: Product[] = [
     image: '/images/hero-cinnamon-rolls.jpg',
     imageAlt: { es: 'Rollos de canela glaseados', en: 'Glazed cinnamon rolls' },
   }),
-  // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
-  item('nutella', 'Nutella', 'chocolate', { featured: true, image: '/images/gallery/coffee-and-donuts.jpg', imageAlt: { es: 'Dona con cobertura de Nutella de Supreme Donuts', en: 'Donut with Nutella topping from Supreme Donuts' } }),
+  item('nutella', 'Nutella', 'chocolate', { featured: true, image: '/images/products/assorted-box.jpg', imageAlt: { es: 'Caja de donas surtidas de Supreme Donuts', en: 'Box of assorted Supreme Donuts' } }),
   item('boston-cream', 'Boston Cream', 'filled', { featured: true, image: '/images/products/boston-cream.jpg', imageAlt: { es: 'Boston Cream con cobertura de chocolate', en: 'Boston Cream with chocolate topping' } }),
   item('old-fashion', 'Old Fashion', 'classic', { image: '/images/products/old-fashion.jpg', imageAlt: { es: 'Donas glaseadas clásicas', en: 'Classic glazed donuts' } }),
   item('sprinkles', 'Sprinkles', 'specialty', { image: '/images/products/sprinkles.jpg', imageAlt: { es: 'Dona con glaseado blanco y confites de colores', en: 'Donut with white glaze and colorful sprinkles' } }),
