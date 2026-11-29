@@ -31,7 +31,7 @@ export default function Menu() {
         </h2>
       </div>
 
-      <div role="group" aria-label={t.menu.filter} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none]">
+      <div role="group" aria-label={t.menu.filter} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {tabs.map((tab) => {
           const active = filter === tab.key
           return (
