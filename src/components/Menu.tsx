@@ -29,12 +29,9 @@ export default function Menu() {
         <h2 id="menu-titulo" className="mt-3 font-serif text-4xl font-bold sm:text-5xl">
           {t.menu.title}
         </h2>
-        <p className="mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-medium text-chocolate/70 ring-1 ring-chocolate/10">
-          {t.menu.note}
-        </p>
       </div>
 
-      <div role="group" aria-label={t.menu.filter} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
+      <div role="group" aria-label={t.menu.filter} className="mb-10 flex flex-col gap-2 sm:max-w-xs">
         {tabs.map((tab) => {
           const active = filter === tab.key
           return (
@@ -43,7 +40,7 @@ export default function Menu() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(tab.key)}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+              className={`w-full rounded-full px-5 py-2.5 text-left text-sm font-medium transition-colors duration-300 ${
                 active ? 'bg-chocolate text-white' : 'bg-white text-chocolate ring-1 ring-chocolate/15 hover:ring-supreme'
               }`}
             >
