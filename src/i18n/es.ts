@@ -160,6 +160,45 @@ export const es = {
     follow: 'Síguenos',
     rights: 'Todos los derechos reservados.',
   },
+  donutBar: {
+    eyebrow: 'Donut bar',
+    title: 'Agenda tu donut bar',
+    body: 'Una estación de donas decoradas al momento, ideal para cumpleaños, bodas, baby showers, graduaciones y actividades corporativas.',
+    includesTitle: 'Qué incluye',
+    includes: [
+      'Donas decoradas al momento, con glaseado de vainilla en dos colores a tu elección.',
+      'Chocolate y Nutella.',
+      'Vasitos de bolidonas con whipped cream.',
+      'Seis toppings a elegir de la lista.',
+    ],
+    toppingsTitle: 'Elige 6 toppings',
+    toppingsCount: 'Seleccionados',
+    toppings: {
+      almonds: 'Almendras', oreo: 'Oreo', peanuts: 'Maní', coconut: 'Coco rallado', sprinkles: 'Sprinkles',
+      chocolateChips: 'Chips de chocolate', mms: "M&M's", brownies: 'Brownies', cookies: 'Galletas', snickers: 'Snickers', twix: 'Twix',
+    },
+    name: 'Nombre',
+    phone: 'Teléfono',
+    date: 'Fecha de la actividad',
+    place: 'Lugar de la celebración',
+    guests: 'Cantidad de invitados',
+    theme: 'Colores o temática',
+    notes: 'Otros detalles (opcional)',
+    submit: 'Enviar solicitud por WhatsApp',
+    disclaimer: 'Abrir WhatsApp no envía la solicitud: toca Enviar en el chat. Te confirmaremos disponibilidad y cotización.',
+    errors: {
+      required: 'Este campo es obligatorio.',
+      phone: 'Escribe un teléfono de 10 dígitos.',
+      date: 'Elige una fecha de hoy en adelante.',
+      toppings: 'Elige exactamente 6 toppings.',
+    },
+    msg: {
+      greeting: 'Hola Supreme Donuts, quisiera cotizar un donut bar.',
+      name: 'Nombre', phone: 'Teléfono', date: 'Fecha', place: 'Lugar', guests: 'Invitados',
+      theme: 'Colores o temática', toppings: 'Toppings', notes: 'Detalles',
+      footer: 'Gracias. Confirmaremos disponibilidad y cotización.',
+    },
+  },
 }
 
 export type Dict = typeof es
