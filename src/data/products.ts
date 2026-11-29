@@ -52,15 +52,15 @@ export const products: Product[] = [
   item('media-docena', 'Media docena', 'classic', { price: 8.75 }),
   // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
   item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: { es: 'Docena glaseada de Supreme Donuts', en: 'Glazed dozen from Supreme Donuts' } }),
-  item('docena-surtida', 'Docena surtida', 'classic', { priceNote: 'toConfirm' }),
+  item('docena-surtida', 'Docena surtida', 'classic', { price: 14.50 }),
   item('docena-canela', 'Docena canela', 'cinnamon', { price: 16.99 }),
   item('docena-trensitas', 'Docena trensitas', 'specialty', { price: 16.99 }),
   item('docena-apple-fritter', 'Docena apple fritter', 'specialty', { price: 16.99 }),
   // Bolidonas y pastelitos (menu board; prices shown exactly as written on the board)
   item('bolidonas', 'Bolidonas', 'bolidonas', { priceText: '12 × $2.89' }),
-  item('mini-quesitos', 'Mini quesitos', 'bolidonas', { priceText: '6 × $2.89', image: '/images/products/mini-quesitos.jpg', imageAlt: { es: 'Mini quesitos con azúcar', en: 'Mini cheese pastries with sugar' } }),
-  item('mini-pastelillos', 'Mini pastelillos de guayaba', 'bolidonas', { priceText: '6 × $2.89', image: '/images/products/pastelillos-guayaba.jpg', imageAlt: { es: 'Mini pastelillos de guayaba con azúcar glass', en: 'Mini guava pastries with powdered sugar' } }),
-  item('cini-minis', 'Cini-minis', 'bolidonas', { priceText: '6 × $2.89', image: '/images/products/cini-minis.jpg', imageAlt: { es: 'Cini-minis con canela y azúcar', en: 'Cini-minis with cinnamon and sugar' } }),
+  item('mini-quesitos', 'Mini quesitos', 'bolidonas', { priceText: '6 × $2.89', available: false, image: '/images/products/mini-quesitos.jpg', imageAlt: { es: 'Mini quesitos con azúcar', en: 'Mini cheese pastries with sugar' } }),
+  item('mini-pastelillos', 'Mini pastelillos de guayaba', 'bolidonas', { priceText: '6 × $2.89', available: false, image: '/images/products/pastelillos-guayaba.jpg', imageAlt: { es: 'Mini pastelillos de guayaba con azúcar glass', en: 'Mini guava pastries with powdered sugar' } }),
+  item('cini-minis', 'Cini-minis', 'bolidonas', { priceText: '6 × $2.89', available: false, image: '/images/products/cini-minis.jpg', imageAlt: { es: 'Cini-minis con canela y azúcar', en: 'Cini-minis with cinnamon and sugar' } }),
   item('brownies', 'Brownies', 'desserts', { price: 3.25, image: '/images/products/brownie.jpg', imageAlt: { es: 'Brownie con Nutella', en: 'Brownie with Nutella' } }),
   item('muffins', 'Muffins', 'desserts', { price: 2.5 }),
   // Bebidas frías (menu board)

@@ -16,9 +16,9 @@ const flyerHours = {
 export const business = {
   name: 'Supreme Donuts',
   phone: '787-877-0477',
-  /** International format for wa.me links. Activate only after WhatsApp is confirmed. */
+  /** International format for wa.me links. WhatsApp confirmed active by the owner. */
   whatsappNumber: '17878770477',
-  whatsappEnabled: false,
+  whatsappEnabled: true,
   instagram: 'https://www.instagram.com/supreme_donutss/',
   facebook: 'https://www.facebook.com/share/19x8SWwEe2/',
   /** Reference link supplied by the owner. Not assumed to belong to either location. */
@@ -40,7 +40,7 @@ export const business = {
       name: 'Quebradillas',
       address: 'Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678',
       plusCode: 'F37C+GXG, Quebradillas, 00678' as string | null,
-      directionsUrl: mapsSearch('Carr. #2 Km 100.0 (PR-2 E), Bo. Coco, Quebradillas, PR 00678'),
+      directionsUrl: 'https://maps.app.goo.gl/VXWk4LptTGzYj2xv8',
       hours: flyerHours as typeof flyerHours | null,
       phone: '787-895-5500' as string | null,
     },
