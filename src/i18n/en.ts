@@ -188,6 +188,8 @@ export const en: Dict = {
     theme: 'Colors or theme',
     notes: 'Other details (optional)',
     submit: 'Send request via WhatsApp',
+    galleryTitle: 'Donut bar in action',
+    galleryAlt: 'Supreme Donuts donut bar at an event',
     disclaimer: 'Opening WhatsApp does not send the request: press Send in the chat. We will confirm availability and your quote.',
     errors: {
       required: 'This field is required.',

@@ -6,6 +6,7 @@ import Menu from './components/Menu'
 import Gallery from './components/Gallery'
 import VideoShowcase from './components/VideoShowcase'
 import DonutBar from './components/DonutBar'
+import DonutBarGallery from './components/DonutBarGallery'
 import Locations from './components/Locations'
 import Footer from './components/Footer'
 import CartPanel from './components/CartPanel'
@@ -31,6 +32,7 @@ export default function App() {
         <VideoShowcase />
         <Locations />
         <DonutBar />
+        <DonutBarGallery />
       </main>
       <Footer />
       <CartPanel />

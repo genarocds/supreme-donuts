@@ -186,6 +186,8 @@ export const es = {
     theme: 'Colores o temática',
     notes: 'Otros detalles (opcional)',
     submit: 'Enviar solicitud por WhatsApp',
+    galleryTitle: 'Donut bar en acción',
+    galleryAlt: 'Actividad con donut bar de Supreme Donuts',
     disclaimer: 'Abrir WhatsApp no envía la solicitud: toca Enviar en el chat. Te confirmaremos disponibilidad y cotización.',
     errors: {
       required: 'Este campo es obligatorio.',
