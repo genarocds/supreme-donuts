@@ -157,6 +157,8 @@ export const en: Dict = {
     },
   },
   footer: {
+    payments: 'Payment methods',
+    athAlt: 'Pay with ATH Móvil',
     tagline: 'Freshly made donuts and pastries in Puerto Rico.',
     contact: 'Contact',
     follow: 'Follow us',

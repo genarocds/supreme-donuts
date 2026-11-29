@@ -155,6 +155,8 @@ export const es = {
     },
   },
   footer: {
+    payments: 'Métodos de pago',
+    athAlt: 'Paga con ATH Móvil',
     tagline: 'Donas y repostería recién hechas en Puerto Rico.',
     contact: 'Contacto',
     follow: 'Síguenos',

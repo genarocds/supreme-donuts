@@ -23,6 +23,18 @@ export default function Footer() {
         </div>
 
         <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-white">{t.footer.payments}</p>
+          <img
+            src="/images/payments/ath-movil.png"
+            alt={t.footer.athAlt}
+            width={300}
+            height={80}
+            loading="lazy"
+            className="mt-3 h-auto w-64 max-w-full"
+          />
+        </div>
+
+        <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-white">{t.footer.follow}</p>
           <ul className="mt-3 flex flex-col gap-3">
             <li>
