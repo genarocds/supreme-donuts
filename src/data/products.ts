@@ -48,7 +48,7 @@ export const products: Product[] = [
   // Donas (menu board)
   // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
   item('donas-individuales', 'Donas individuales', 'classic', { price: 1.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: { es: 'Donas glaseadas blancas de Supreme Donuts', en: 'White glazed donuts from Supreme Donuts' } }),
-  item('queso-glaseadas', 'Queso glaseadas', 'classic', { price: 3.15 }),
+  item('queso-glaseadas', 'Queso glaseadas', 'classic', { price: 3.15, image: '/images/products/queso-glaseadas.jpg', imageAlt: { es: 'Dona de queso glaseada de Supreme Donuts', en: 'Glazed cheese donut from Supreme Donuts' } }),
   item('media-docena', 'Media docena', 'classic', { price: 8.75 }),
   // TEMPORAL: foto provisional, reemplazar por la foto correcta del dueño
   item('docena-glaseada', 'Docena glaseada', 'classic', { price: 13.99, featured: true, image: '/images/products/glazed-donuts-video.jpg', imageAlt: { es: 'Docena glaseada de Supreme Donuts', en: 'Glazed dozen from Supreme Donuts' } }),
