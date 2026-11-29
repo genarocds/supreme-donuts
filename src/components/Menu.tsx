@@ -31,7 +31,7 @@ export default function Menu() {
         </h2>
       </div>
 
-      <div role="group" aria-label={t.menu.filter} className="mb-10 flex flex-col gap-2 sm:max-w-xs">
+      <div role="group" aria-label={t.menu.filter} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none]">
         {tabs.map((tab) => {
           const active = filter === tab.key
           return (
@@ -40,7 +40,7 @@ export default function Menu() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(tab.key)}
-              className={`w-full rounded-full px-5 py-2.5 text-left text-sm font-medium transition-colors duration-300 ${
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                 active ? 'bg-chocolate text-white' : 'bg-white text-chocolate ring-1 ring-chocolate/15 hover:ring-supreme'
               }`}
             >
