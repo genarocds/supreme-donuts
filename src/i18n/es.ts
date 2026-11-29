@@ -88,6 +88,7 @@ export const es = {
     unsupported: 'Tu navegador no puede reproducir este video.',
   },
   locations: {
+    storefront: 'Fachada de la tienda Supreme Donuts en',
     eyebrow: 'Ubicaciones',
     title: 'Visítanos en Moca y Quebradillas',
     address: 'Dirección',

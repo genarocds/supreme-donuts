@@ -90,6 +90,7 @@ export const en: Dict = {
     unsupported: 'Your browser cannot play this video.',
   },
   locations: {
+    storefront: 'Storefront of Supreme Donuts in',
     eyebrow: 'Locations',
     title: 'Visit us in Moca and Quebradillas',
     address: 'Address',

@@ -32,6 +32,14 @@ export default function Locations() {
             transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col rounded-3xl bg-white p-8 shadow-sm ring-1 ring-chocolate/5"
           >
+            {loc.photo && (
+              <img
+                src={loc.photo}
+                alt={`${t.locations.storefront} ${loc.name}`}
+                loading="lazy"
+                className="-mx-2 -mt-2 mb-6 aspect-[4/3] w-[calc(100%+1rem)] rounded-2xl object-cover"
+              />
+            )}
             <h3 className="font-serif text-3xl font-bold">{loc.name}</h3>
 
             <dl className="mt-6 flex flex-1 flex-col gap-5 text-sm">
